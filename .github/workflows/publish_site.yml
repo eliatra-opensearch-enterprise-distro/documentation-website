@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
   push:
      branches:
-       - 1.3.x-ee
+       - infra-32-1.3
   pull_request:
 
 env:
-  WEBSITE_URL: 'eliatra.com' 
+  WEBSITE_URL: 'test.eliatra.com' 
   UPLOAD_DIR: 'eod'
   
 
@@ -76,7 +76,7 @@ jobs:
             exit 1
           fi
           echo "Start SFTP upload version: $WEBSITE_VERSION"
-          lftp -u ${{ secrets.SFTP_USERNAME }}, -e "set sftp:connect-program 'ssh -a -x  -o StrictHostKeyChecking=no';  mkdir -p /var/www/${{ env.UPLOAD_DIR }}/html/$WEBSITE_VERSION; mirror  --reverse --delete --parallel=20 --verbose _site/ /var/www/${{ env.UPLOAD_DIR }}/html/$WEBSITE_VERSION/; quit" sftp://${{ secrets.SFTP_SERVER }}
+          lftp -u ${{ secrets.SFTP_USERNAME }}, -e "set sftp:connect-program 'ssh -a -x  -o StrictHostKeyChecking=no';  mkdir -p /var/www/${{ env.UPLOAD_DIR }}/html/$WEBSITE_VERSION; mirror  --reverse --delete --parallel=20 --verbose _site/ /var/www/${{ env.UPLOAD_DIR }}/html/$WEBSITE_VERSION/; quit" sftp://3.249.45.205
 
           
   post_deploy:
